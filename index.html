@@ -749,6 +749,8 @@
     const CALCULUS_AFTER_DARK_RELEASE_UTC = Date.parse("2026-11-22T05:00:00Z");
     // Nov 29 midnight Eastern Standard Time = Nov 29, 05:00 UTC.
     const LIMITS_AND_LEGENDS_RELEASE_UTC = Date.parse("2026-11-29T05:00:00Z");
+    // December 6, 2026 at midnight Eastern Standard Time is 05:00 UTC.
+    const DERIVATIVES_AND_DROIDS_RELEASE_UTC = Date.parse("2026-12-06T05:00:00Z");
 
     const halloweenPuzzle = {
       id: "halloween-2026-10-25",
@@ -858,15 +860,35 @@
       ]
     };
 
-    const activePuzzle = Date.now() >= LIMITS_AND_LEGENDS_RELEASE_UTC
-      ? limitsAndLegendsPuzzle
-      : (Date.now() >= CALCULUS_AFTER_DARK_RELEASE_UTC
-        ? calculusAfterDarkPuzzle
-        : (Date.now() >= RHYTHM_NUMBERS_RELEASE_UTC
-          ? rhythmNumbersPuzzle
-          : (Date.now() >= PRIME_PATTERNS_RELEASE_UTC
-            ? primePatternsPuzzle
-            : (Date.now() >= NEXT_PUZZLE_RELEASE_UTC ? novemberPuzzle : halloweenPuzzle))));
+    const derivativesAndDroidsPuzzle = {
+      id: "derivatives-and-droids-2026-12-06",
+      bank: ["0","1","2","3","4","5","6","7","8","9","M","C","-","P","O","@"],
+      code: ["@","C","6","2","5","M","7"],
+      questions: [
+        "How many distinct complex solutions does z⁷ = 1 have?",
+        "What two-character texting abbreviation means “mate,” as in “friend”?",
+        "For f(x) = x³ + 62x, calculate f′(13).",
+        "Evaluate the definite integral ∫₀⁷ 4x³ dx.",
+        "What five-character designation identifies the gold-colored protocol droid from Star Wars? Include the hyphen.",
+        "Enter the unused character, followed by the six-character code."
+      ],
+      answers: [
+        ["7"], ["M","8"], ["5","6","9"], ["2","4","0","1"],
+        ["C","-","3","P","O"], ["@","C","6","2","5","M","7"]
+      ]
+    };
+
+    const activePuzzle = Date.now() >= DERIVATIVES_AND_DROIDS_RELEASE_UTC
+      ? derivativesAndDroidsPuzzle
+      : (Date.now() >= LIMITS_AND_LEGENDS_RELEASE_UTC
+        ? limitsAndLegendsPuzzle
+        : (Date.now() >= CALCULUS_AFTER_DARK_RELEASE_UTC
+          ? calculusAfterDarkPuzzle
+          : (Date.now() >= RHYTHM_NUMBERS_RELEASE_UTC
+            ? rhythmNumbersPuzzle
+            : (Date.now() >= PRIME_PATTERNS_RELEASE_UTC
+              ? primePatternsPuzzle
+              : (Date.now() >= NEXT_PUZZLE_RELEASE_UTC ? novemberPuzzle : halloweenPuzzle)))));
     const characterBank = activePuzzle.bank;
     const normalizeCharacter = value => String(value).toUpperCase();
     const characterBankSet = new Set(characterBank.map(normalizeCharacter));
@@ -882,7 +904,7 @@
 
     // Switch open tabs at the next scheduled boundary; compare absolute UTC instants.
     // Refreshing ensures the current game picks up the new bank and answers.
-    const nextRelease = [NEXT_PUZZLE_RELEASE_UTC, PRIME_PATTERNS_RELEASE_UTC, RHYTHM_NUMBERS_RELEASE_UTC, CALCULUS_AFTER_DARK_RELEASE_UTC, LIMITS_AND_LEGENDS_RELEASE_UTC]
+    const nextRelease = [NEXT_PUZZLE_RELEASE_UTC, PRIME_PATTERNS_RELEASE_UTC, RHYTHM_NUMBERS_RELEASE_UTC, CALCULUS_AFTER_DARK_RELEASE_UTC, LIMITS_AND_LEGENDS_RELEASE_UTC, DERIVATIVES_AND_DROIDS_RELEASE_UTC]
       .find(releaseTime => releaseTime > Date.now());
     if (nextRelease !== undefined) {
       setTimeout(() => window.location.reload(), nextRelease - Date.now() + 250);
