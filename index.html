@@ -751,6 +751,8 @@
     const LIMITS_AND_LEGENDS_RELEASE_UTC = Date.parse("2026-11-29T05:00:00Z");
     // December 6, 2026 at midnight Eastern Standard Time is 05:00 UTC.
     const DERIVATIVES_AND_DROIDS_RELEASE_UTC = Date.parse("2026-12-06T05:00:00Z");
+    // Sunday December 13, 2026 at 00:00 America/New_York (EST) is 05:00 UTC.
+    const SYMBOLIC_CIPHER_RELEASE_UTC = Date.parse("2026-12-13T05:00:00Z");
 
     const halloweenPuzzle = {
       id: "halloween-2026-10-25",
@@ -878,17 +880,37 @@
       ]
     };
 
-    const activePuzzle = Date.now() >= DERIVATIVES_AND_DROIDS_RELEASE_UTC
-      ? derivativesAndDroidsPuzzle
-      : (Date.now() >= LIMITS_AND_LEGENDS_RELEASE_UTC
-        ? limitsAndLegendsPuzzle
-        : (Date.now() >= CALCULUS_AFTER_DARK_RELEASE_UTC
-          ? calculusAfterDarkPuzzle
-          : (Date.now() >= RHYTHM_NUMBERS_RELEASE_UTC
-            ? rhythmNumbersPuzzle
-            : (Date.now() >= PRIME_PATTERNS_RELEASE_UTC
-              ? primePatternsPuzzle
-              : (Date.now() >= NEXT_PUZZLE_RELEASE_UTC ? novemberPuzzle : halloweenPuzzle)))));
+    const symbolicCipherPuzzle = {
+      id: "symbolic-cipher-2026-12-13",
+      bank: ["0","1","2","3","4","5","6","7","8","9","+","I","P","X","^","="],
+      code: ["=","X","P","^","7","3","8"],
+      questions: [
+        "How many solutions of cos(2x) = 1 lie in the closed interval 0 ≤ x ≤ 7π?",
+        "Using uppercase letters instead of the Greek symbol, what two-character name represents the ratio of a circle’s circumference to its diameter?",
+        "Let f(x) = 20x². Evaluate f′(19).",
+        "Find the determinant of the matrix:\n| 63  05 |\n| 12  73 |",
+        "Differentiate f(x) = x³/3 + x. Enter the resulting expression using uppercase X, ^ for the exponent, and no spaces.",
+        "Enter the unused character, followed by the six-character code."
+      ],
+      answers: [
+        ["8"], ["P","I"], ["7","6","0"], ["4","5","3","9"],
+        ["X","^","2","+","1"], ["=","X","P","^","7","3","8"]
+      ]
+    };
+
+    const activePuzzle = Date.now() >= SYMBOLIC_CIPHER_RELEASE_UTC
+      ? symbolicCipherPuzzle
+      : (Date.now() >= DERIVATIVES_AND_DROIDS_RELEASE_UTC
+        ? derivativesAndDroidsPuzzle
+        : (Date.now() >= LIMITS_AND_LEGENDS_RELEASE_UTC
+          ? limitsAndLegendsPuzzle
+          : (Date.now() >= CALCULUS_AFTER_DARK_RELEASE_UTC
+            ? calculusAfterDarkPuzzle
+            : (Date.now() >= RHYTHM_NUMBERS_RELEASE_UTC
+              ? rhythmNumbersPuzzle
+              : (Date.now() >= PRIME_PATTERNS_RELEASE_UTC
+                ? primePatternsPuzzle
+                : (Date.now() >= NEXT_PUZZLE_RELEASE_UTC ? novemberPuzzle : halloweenPuzzle))))));
     const characterBank = activePuzzle.bank;
     const normalizeCharacter = value => String(value).toUpperCase();
     const characterBankSet = new Set(characterBank.map(normalizeCharacter));
@@ -904,7 +926,7 @@
 
     // Switch open tabs at the next scheduled boundary; compare absolute UTC instants.
     // Refreshing ensures the current game picks up the new bank and answers.
-    const nextRelease = [NEXT_PUZZLE_RELEASE_UTC, PRIME_PATTERNS_RELEASE_UTC, RHYTHM_NUMBERS_RELEASE_UTC, CALCULUS_AFTER_DARK_RELEASE_UTC, LIMITS_AND_LEGENDS_RELEASE_UTC, DERIVATIVES_AND_DROIDS_RELEASE_UTC]
+    const nextRelease = [NEXT_PUZZLE_RELEASE_UTC, PRIME_PATTERNS_RELEASE_UTC, RHYTHM_NUMBERS_RELEASE_UTC, CALCULUS_AFTER_DARK_RELEASE_UTC, LIMITS_AND_LEGENDS_RELEASE_UTC, DERIVATIVES_AND_DROIDS_RELEASE_UTC, SYMBOLIC_CIPHER_RELEASE_UTC]
       .find(releaseTime => releaseTime > Date.now());
     if (nextRelease !== undefined) {
       setTimeout(() => window.location.reload(), nextRelease - Date.now() + 250);
