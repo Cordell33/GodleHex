@@ -279,12 +279,20 @@
       footer .book-cta::before { display: none; }
     }
 
+    @media (max-width: 800px), (max-height: 600px) and (hover: none) and (pointer: coarse) {
+      /* Put the question and puzzle in the same flex column as the character bank. */
+      .game-area { display: contents; }
+      h1, .questions, #hex-digits-label, #tracker { order: -1; }
+      .questions:empty { display: none; }
+      #hex-digits-label { margin-top: 0.75rem; color: inherit; }
+      #tracker { width: 100%; margin: 0.5rem auto; }
+      .tracker-char { width: 100%; min-height: 2.25rem; }
+    }
+
     @media (max-width: 600px) {
       body { padding: 1rem; }
       .guesses { max-width: 100%; }
       .guesses { --cell-size: 2.8rem; }
-      .game-area { grid-template-columns: minmax(0, 1fr); align-items: center; }
-      .questions { min-width: 100%; }
       h1 { font-size: 2.2rem; }
 
       /* Mobile-only menu placement (right side, vertically centered) */
@@ -309,11 +317,6 @@
         --cell-size: clamp(2.1rem, 9vw, 2.6rem);
         --cell-gap: clamp(0.12rem, 1vw, 0.18rem);
       }
-    }
-
-    @media (min-width: 601px) and (max-width: 800px) {
-      .game-area { grid-template-columns: minmax(0, 1fr); }
-      .guesses { justify-self: center; }
     }
 
     @media (hover: none) and (pointer: coarse) {
