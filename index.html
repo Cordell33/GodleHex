@@ -758,6 +758,8 @@
     const SYMBOLIC_CIPHER_RELEASE_UTC = Date.parse("2026-12-13T05:00:00Z");
     // Sunday, December 20, 2026, 00:00 America/New_York (EST) is 05:00 UTC.
     const MATH_MUSIC_MEGABYTES_RELEASE_UTC = Date.parse("2026-12-20T05:00:00Z");
+    // Sunday Dec 27, 2026 00:00 America/New_York (EST) is Dec 27 05:00 UTC.
+    const ACROSS_TIME_AND_SPACE_RELEASE_UTC = Date.parse("2026-12-27T05:00:00Z");
 
     const halloweenPuzzle = {
       id: "halloween-2026-10-25",
@@ -921,7 +923,27 @@
       ]
     };
 
-    const activePuzzle = Date.now() >= MATH_MUSIC_MEGABYTES_RELEASE_UTC
+    const acrossTimeAndSpacePuzzle = {
+      id: "across-time-space-2026-12-27",
+      bank: ["0","1","2","3","4","5","6","7","8","9","-","B","C","D","H","?"],
+      code: ["?","B","0","1","5","4","C"],
+      questions: [
+        "Which option is the derivative of f(x) = ln(1+x²)? Enter its letter.\nA) 2x\nB) 1/(1+x²)\nC) 2x/(1+x²)\nD) (1+x²)/(2x)",
+        "What two-character abbreviation describes four-dimensional spacetime? Use a digit followed by D.",
+        "Evaluate the definite integral ∫₀⁶ 20x dx.",
+        "In what four-digit year did the French Revolution begin?",
+        "What five-character designation identifies the H-model of the U.S. Air Force’s B-52 Stratofortress bomber? Include the hyphen.",
+        "Enter the unused character, followed by the six-character code."
+      ],
+      answers: [
+        ["C"], ["4","D"], ["3","6","0"], ["1","7","8","9"],
+        ["B","-","5","2","H"], ["?","B","0","1","5","4","C"]
+      ]
+    };
+
+    const activePuzzle = Date.now() >= ACROSS_TIME_AND_SPACE_RELEASE_UTC
+      ? acrossTimeAndSpacePuzzle
+      : (Date.now() >= MATH_MUSIC_MEGABYTES_RELEASE_UTC
       ? mathMusicMegabytesPuzzle
       : (Date.now() >= SYMBOLIC_CIPHER_RELEASE_UTC
         ? symbolicCipherPuzzle
@@ -935,7 +957,7 @@
                 ? rhythmNumbersPuzzle
                 : (Date.now() >= PRIME_PATTERNS_RELEASE_UTC
                   ? primePatternsPuzzle
-                  : (Date.now() >= NEXT_PUZZLE_RELEASE_UTC ? novemberPuzzle : halloweenPuzzle)))))));
+                  : (Date.now() >= NEXT_PUZZLE_RELEASE_UTC ? novemberPuzzle : halloweenPuzzle))))))));
     const characterBank = activePuzzle.bank;
     const normalizeCharacter = value => String(value).toUpperCase();
     const characterBankSet = new Set(characterBank.map(normalizeCharacter));
@@ -951,7 +973,7 @@
 
     // Switch open tabs at the next scheduled boundary; compare absolute UTC instants.
     // Refreshing ensures the current game picks up the new bank and answers.
-    const nextRelease = [NEXT_PUZZLE_RELEASE_UTC, PRIME_PATTERNS_RELEASE_UTC, RHYTHM_NUMBERS_RELEASE_UTC, CALCULUS_AFTER_DARK_RELEASE_UTC, LIMITS_AND_LEGENDS_RELEASE_UTC, DERIVATIVES_AND_DROIDS_RELEASE_UTC, SYMBOLIC_CIPHER_RELEASE_UTC, MATH_MUSIC_MEGABYTES_RELEASE_UTC]
+    const nextRelease = [NEXT_PUZZLE_RELEASE_UTC, PRIME_PATTERNS_RELEASE_UTC, RHYTHM_NUMBERS_RELEASE_UTC, CALCULUS_AFTER_DARK_RELEASE_UTC, LIMITS_AND_LEGENDS_RELEASE_UTC, DERIVATIVES_AND_DROIDS_RELEASE_UTC, SYMBOLIC_CIPHER_RELEASE_UTC, MATH_MUSIC_MEGABYTES_RELEASE_UTC, ACROSS_TIME_AND_SPACE_RELEASE_UTC]
       .find(releaseTime => releaseTime > Date.now());
     if (nextRelease !== undefined) {
       setTimeout(() => window.location.reload(), nextRelease - Date.now() + 250);
